@@ -21,8 +21,8 @@ plugins.
 | Scale | Classes | Role |
 |---|---|---|
 | `brand` | `brand-50` through `brand-950` | Primary blue. Links, active nav underline, section gradients, the dark `brand-950` feature blocks |
-| `accent` | `accent-50` through `accent-950` | Orange. Reserved for primary calls to action — the demo button and hero buttons |
-| `chart` | `chart-blue`, `chart-red`, `chart-orange`, `chart-gold`, `chart-teal`, `chart-purple` | Six-color data-viz palette used by the marks and the tinted hero word |
+| `accent` | `accent-50` through `accent-950` | Orange. Primary calls to action and highlights — the Try the Demo buttons, the Cloud Enterprise button and badge |
+| `chart` | `chart-blue`, `chart-red`, `chart-orange`, `chart-gold`, `chart-teal`, `chart-purple` | Six-color data-viz palette taken from the logo. No page uses these classes today; the marks and the tinted hero word hard-code the same hex values |
 
 `brand-600` (`#0074c7`) is the canonical blue. It appears outside Tailwind in
 three places that need a literal value: the `theme-color` meta tag, the

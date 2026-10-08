@@ -43,10 +43,9 @@ Every script defined in `package.json`:
 
 ## Check a production build
 
-`npm run dev` and `npm run build` do not behave identically — the build resolves
-`site` from `astro.config.mjs` for canonical URLs and Open Graph image URLs, and
-the dev server does not always produce the same absolute values. Before opening a
-pull request that touches metadata or links, build and preview:
+The dev server renders pages on request; the deploy publishes the static output of
+`npm run build`. Before opening a pull request that touches layout, metadata or
+links, build and preview the static output:
 
 ```
 npm run build

@@ -72,7 +72,7 @@ Two repository secrets are required. Neither is in the repo.
 
 | Secret | Used for |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | Authenticates the Pages deploy. Needs the Cloudflare Pages edit permission |
+| `CLOUDFLARE_API_TOKEN` | Authenticates the Pages deploy |
 | `CLOUDFLARE_ACCOUNT_ID` | Identifies the Cloudflare account holding the project |
 
 A fork will not have these, so the deploy step fails there. That is expected;

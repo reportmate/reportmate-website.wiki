@@ -14,7 +14,7 @@ Astro's file-based router maps each file in `src/pages/` to a URL.
 
 | URL | File | What it is |
 |---|---|---|
-| `/` | `src/pages/index.astro` | Homepage — hero with stat band, positioning strip, module grid, screenshots, event-driven and API section, why ReportMate, open-source credits, closing call to action |
+| `/` | `src/pages/index.astro` | Homepage — hero, stat band, module grid, screenshots, event-driven and API section, why ReportMate, open-source credits, closing call to action |
 | `/features` | `src/pages/features.astro` | Per-module field breakdown, real-time section, API surface summary, architecture summary, Beyond the browser (native apps and `reportmateutil`), roadmap |
 | `/architecture` | `src/pages/architecture.astro` | Five-stage pipeline, the Mermaid system diagram (agents, API, dashboard, native apps and the CLI), technology rationale |
 | `/pricing` | `src/pages/pricing.astro` | Open Source and Cloud Pro tiers, Cloud Enterprise slab, FAQ |
@@ -55,7 +55,8 @@ To change how a module is described anywhere on the site, edit that module's
 entry in `src/data/modules.js`. To add a module, append an object with all five
 keys — both pages iterate the array. The homepage stat band's module count is a
 separate string literal, not derived from this array, so check it when the
-module list changes.
+module list changes. It reads `11` while `modules.js` holds ten entries: the
+count includes profiles, which the site describes inside Management.
 
 ## Homepage copy
 
@@ -64,12 +65,12 @@ All in `src/pages/index.astro`.
 | Section | What to edit |
 |---|---|
 | Hero heading, subheading, buttons | Markup in the first `<section>`. The colored word is the `barWord` constant, tinted per letter from the `barColors` array |
-| Stat band (four figures) | The inline array in the second `<section>` — each entry has `stat`, `label`, `color`, and a `mark` of `bars`, `donut`, or `spark` |
+| Stat band (four figures) | The inline array in the second `<section>`, the positioning strip — each entry has `stat`, `label`, `color`, and a `mark` of `bars`, `donut`, or `spark` |
 | Module grid | Driven by `src/data/modules.js` (`short`) |
 | Screenshot strip | The `shots` array — each entry is a `src` under `public/` and a `cap` caption |
-| Positioning blocks | Markup, with `<FeatureBlock>` supplying the two-column layout |
 | "Built on open source" credits | The `attributions` array — `name`, `desc`, `href` |
-| Event-driven and API section | Markup, including the `/api/v1` endpoint count, the link to `/openapi.json` and the `reportmateutil` bullet |
+| "Why ReportMate" cards | Markup in the "Built for teams that want control" section |
+| Event-driven and API section | Markup inside the page's one `<FeatureBlock>`, including the `/api/v1` endpoint count, the link to `/openapi.json` and the `reportmateutil` bullet |
 | Example API response | The `curlExample` template literal, rendered as a code sample. It is illustrative, not a live call |
 
 ## Features page copy

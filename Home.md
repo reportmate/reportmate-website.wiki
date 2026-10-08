@@ -37,14 +37,16 @@ workflow regenerates from the reportmate-api source.
 
 ## Other ReportMate repos
 
-| Repo | What it is |
-|---|---|
-| [reportmate-api](https://github.com/reportmate/reportmate-api) | FastAPI ingest + query backend |
-| [reportmate-app-web](https://github.com/reportmate/reportmate-app-web) | Next.js dashboard |
-| [reportmate-client-win](https://github.com/reportmate/reportmate-client-win) | Windows agent (C# / .NET) |
-| [reportmate-client-mac](https://github.com/reportmate/reportmate-client-mac) | macOS agent |
-| [reportmate-cli](https://github.com/reportmate/reportmate-cli) | Cross-platform admin CLI |
-| [reportmate-mcp](https://github.com/reportmate/reportmate-mcp) | MCP server exposing the fleet to AI agents |
-| [terraform-azurerm-reportmate](https://github.com/reportmate/terraform-azurerm-reportmate) | Azure deployment module |
-| [terraform-aws-reportmate](https://github.com/reportmate/terraform-aws-reportmate) | AWS deployment module |
-| [selfhosted-docker-reportmate](https://github.com/reportmate/selfhosted-docker-reportmate) | Docker Compose stack + Packer appliance |
+| Repo | Wiki | What it is |
+|---|---|---|
+| [reportmate-api](https://github.com/reportmate/reportmate-api) | [wiki](https://github.com/reportmate/reportmate-api/wiki) | FastAPI ingest and query backend; source of `public/openapi.json` |
+| [reportmate-app-web](https://github.com/reportmate/reportmate-app-web) | [wiki](https://github.com/reportmate/reportmate-app-web/wiki) | Next.js dashboard |
+| [reportmate-app-swift](https://github.com/reportmate/reportmate-app-swift) | [wiki](https://github.com/reportmate/reportmate-app-swift/wiki) | ReportMate for Mac, the native macOS app |
+| [reportmate-app-csharp](https://github.com/reportmate/reportmate-app-csharp) | [wiki](https://github.com/reportmate/reportmate-app-csharp/wiki) | ReportMate for Windows, the native Windows app |
+| [reportmate-cli](https://github.com/reportmate/reportmate-cli) | [wiki](https://github.com/reportmate/reportmate-cli/wiki) | `reportmateutil`, the admin command-line tool |
+| [reportmate-mcp](https://github.com/reportmate/reportmate-mcp) | [wiki](https://github.com/reportmate/reportmate-mcp/wiki) | MCP server exposing the fleet to AI agents |
+| [reportmate-client-mac](https://github.com/reportmate/reportmate-client-mac) | [wiki](https://github.com/reportmate/reportmate-client-mac/wiki) | macOS device agent |
+| [reportmate-client-win](https://github.com/reportmate/reportmate-client-win) | [wiki](https://github.com/reportmate/reportmate-client-win/wiki) | Windows device agent |
+| [terraform-azurerm-reportmate](https://github.com/reportmate/terraform-azurerm-reportmate) | [wiki](https://github.com/reportmate/terraform-azurerm-reportmate/wiki) | Azure deployment module |
+| [terraform-aws-reportmate](https://github.com/reportmate/terraform-aws-reportmate) | [wiki](https://github.com/reportmate/terraform-aws-reportmate/wiki) | AWS deployment module |
+| [selfhosted-docker-reportmate](https://github.com/reportmate/selfhosted-docker-reportmate) | [wiki](https://github.com/reportmate/selfhosted-docker-reportmate/wiki) | Docker Compose stack and Packer appliance |

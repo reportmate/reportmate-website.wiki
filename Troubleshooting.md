@@ -82,17 +82,20 @@ committed, the exported spec was identical; the endpoint is not on the API's
 
 ## The docs page renders light on a dark system theme
 
-The inline script on `/docs` seeds `localStorage` key `mosaic-theme` to
-`{"mode":"system"}` and only overwrites it when the stored mode is not `system`.
-If you previously toggled the theme inside the Stoplight UI, your own stored
-value is respected. Clear that key for the site to get back to following the
-operating system.
+The inline script on `/docs` rewrites `localStorage` key `mosaic-theme` to
+`{"mode":"system"}` on every load whenever the stored mode is anything else, so a
+theme picked inside the Stoplight UI does not survive a reload. If the panel
+still renders light, the browser is refusing `localStorage` (a private window or
+blocked site data): the write fails silently and Stoplight falls back to its
+light default, while the page chrome still follows the system theme.
 
-## Canonical or Open Graph URLs point at localhost
+## Canonical or Open Graph URLs point at reportmate.app on a local server
 
-Those values are built from `site` in `astro.config.mjs` combined with the
-current URL. Check them against a build served by `npm run preview` rather
-than the dev server.
+That is expected. `Layout.astro` builds the canonical link and the Open Graph
+image URL with `new URL(..., Astro.site)`, and `site` in `astro.config.mjs` is
+`https://reportmate.app`, so every build and the dev server emit absolute
+`https://reportmate.app/...` URLs. A fork published under another domain must
+change `site`.
 
 ## An image 404s in production but not locally
 

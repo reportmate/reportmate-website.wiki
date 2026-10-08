@@ -68,7 +68,8 @@ The script is `is:inline`, so Astro emits it as-is rather than bundling it.
 
 The three data-viz marks are decorative by default: they render `aria-hidden`
 unless you pass a `label`, in which case they take `role="img"` and that label.
-Each accepts a `class` prop to override its size.
+Each accepts a `class` prop to override its size; `Sparkline` also takes a
+`color` (default `#0074c7`).
 
 ## Mermaid rendering
 
@@ -78,8 +79,9 @@ script. It guards on a `window.__rmMermaidInit` flag so the library is imported
 and initialized once per page even if several diagrams are present, then calls
 `mermaid.run()` over every `.mermaid` element.
 
-Initialization sets `startOnLoad: false`, a `base` theme with brand-colored
-theme variables, and `htmlLabels: true` so node labels can contain markup.
+Initialization sets `startOnLoad: false`, `securityLevel: 'loose'`, a `base`
+theme with brand-colored theme variables, and `flowchart.htmlLabels: true` so node
+labels can contain markup.
 
 Two consequences follow from the CDN import: the diagram renders client-side, not
 at build time, and it will not render for a visitor who cannot reach jsDelivr.
