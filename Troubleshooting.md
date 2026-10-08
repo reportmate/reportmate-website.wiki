@@ -72,6 +72,14 @@ Three possibilities, in the order worth checking:
    and reports an integrity mismatch in the console.
 3. The CDN is unreachable. There is no bundled fallback.
 
+## `/docs` is missing an endpoint the API serves
+
+`public/openapi.json` is regenerated once a day, at 05:23 UTC, from the
+reportmate-api `main` branch. Run the `openapi-sync` workflow on `main` from the
+Actions tab to pick a change up immediately. If the workflow ran but nothing was
+committed, the exported spec was identical; the endpoint is not on the API's
+`main` yet.
+
 ## The docs page renders light on a dark system theme
 
 The inline script on `/docs` seeds `localStorage` key `mosaic-theme` to
@@ -83,8 +91,8 @@ operating system.
 ## Canonical or Open Graph URLs point at localhost
 
 Those values are built from `site` in `astro.config.mjs` combined with the
-current URL. Check them against `npm run build && npm run preview` rather than
-the dev server.
+current URL. Check them against a build served by `npm run preview` rather
+than the dev server.
 
 ## An image 404s in production but not locally
 
@@ -99,5 +107,8 @@ looks stale, remove both and rebuild:
 
 ```
 rm -rf dist .astro
+```
+
+```
 npm run build
 ```

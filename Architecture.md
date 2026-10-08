@@ -98,13 +98,15 @@ at build time, and it will not render for a visitor who cannot reach jsDelivr.
 3. An `<elements-api>` element points at `/openapi.json` with `router="hash"` and
    `layout="sidebar"`, sized to `calc(100vh - 4rem)` to sit under the 4rem nav.
 4. The Stoplight stylesheet and script are loaded from jsDelivr at a pinned
-   version with Subresource Integrity hashes and `crossorigin="anonymous"`.
+   version (`@stoplight/elements@8.4.4`) with Subresource Integrity hashes and
+   `crossorigin="anonymous"`.
 
 `Layout` is invoked with `hideFooter={true}` here.
 
-The spec at `public/openapi.json` is a checked-in copy of the API's OpenAPI 3.1
-document. It is a static file — the docs page never contacts a live API — so it
-only reflects the API as of the last time someone committed a refreshed copy.
+The spec at `public/openapi.json` is the API's OpenAPI 3.1 document, exported
+from the reportmate-api source by its `scripts/export_openapi.py` and committed
+here by the `openapi-sync` workflow every day (see [[Deployment]]). It is a
+static file — the docs page never contacts a live API.
 
 ## What this site does not do
 

@@ -14,9 +14,9 @@ Astro's file-based router maps each file in `src/pages/` to a URL.
 
 | URL | File | What it is |
 |---|---|---|
-| `/` | `src/pages/index.astro` | Homepage — hero, stat band, module grid, screenshots, positioning, attributions, closing call to action |
-| `/features` | `src/pages/features.astro` | Per-module field breakdown, API surface summary, architecture summary, roadmap |
-| `/architecture` | `src/pages/architecture.astro` | Five-stage pipeline, the Mermaid system diagram, technology rationale |
+| `/` | `src/pages/index.astro` | Homepage — hero with stat band, positioning strip, module grid, screenshots, event-driven and API section, why ReportMate, open-source credits, closing call to action |
+| `/features` | `src/pages/features.astro` | Per-module field breakdown, real-time section, API surface summary, architecture summary, Beyond the browser (native apps and `reportmateutil`), roadmap |
+| `/architecture` | `src/pages/architecture.astro` | Five-stage pipeline, the Mermaid system diagram (agents, API, dashboard, native apps and the CLI), technology rationale |
 | `/pricing` | `src/pages/pricing.astro` | Open Source and Cloud Pro tiers, Cloud Enterprise slab, FAQ |
 | `/docs` | `src/pages/docs.astro` | Interactive REST API reference |
 
@@ -53,7 +53,9 @@ The module names, one-line summaries, and full field lists are defined once in
 
 To change how a module is described anywhere on the site, edit that module's
 entry in `src/data/modules.js`. To add a module, append an object with all five
-keys — both pages iterate the array, so nothing else needs to change.
+keys — both pages iterate the array. The homepage stat band's module count is a
+separate string literal, not derived from this array, so check it when the
+module list changes.
 
 ## Homepage copy
 
@@ -67,6 +69,7 @@ All in `src/pages/index.astro`.
 | Screenshot strip | The `shots` array — each entry is a `src` under `public/` and a `cap` caption |
 | Positioning blocks | Markup, with `<FeatureBlock>` supplying the two-column layout |
 | "Built on open source" credits | The `attributions` array — `name`, `desc`, `href` |
+| Event-driven and API section | Markup, including the `/api/v1` endpoint count, the link to `/openapi.json` and the `reportmateutil` bullet |
 | Example API response | The `curlExample` template literal, rendered as a code sample. It is illustrative, not a live call |
 
 ## Features page copy
@@ -77,9 +80,11 @@ All in `src/pages/features.astro`.
 |---|---|
 | Hero and lead screenshot | Markup in the first `<section>` |
 | Module deep-dive cards | `src/data/modules.js` (`fields`) |
-| API surface cards | The `apiGroups` array — `tag`, `desc`, `method`, `path` |
-| Architecture summary | Markup in the client/server two-column section |
-| Roadmap items | Markup in the final `<section>` |
+| Real-time section | Markup |
+| API surface cards | The `apiGroups` array — `tag`, `desc`, `method`, `path` — under a lead paragraph with the endpoint count and auth methods |
+| Architecture summary | Markup in the client agents / server stack two-column section |
+| Beyond the browser | Markup: three cards for ReportMate for Mac, ReportMate for Windows and `reportmateutil`, each linking its repository; the CLI card carries a sample shell session |
+| Roadmap items | Markup in the final `<section>`: Self-service cloud portal (Coming soon), MCP server (In progress), More integrations |
 
 The `apiGroups` entries are hand-written summaries of the API, not generated from
 `public/openapi.json`. If the API changes, they must be updated by hand.
@@ -116,9 +121,10 @@ valid when editing them.
 ## API documentation page
 
 `/docs` renders no copy of its own. It mounts the Stoplight Elements web
-component against `/openapi.json` and lets that render the reference. See
-[[Architecture]] for how that page is wired and [[Development]] for how to
-refresh the spec.
+component against `/openapi.json` and lets that render the reference. The
+features page and homepage also link `/openapi.json` directly as the published
+spec. See [[Architecture]] for how the page is wired and [[Deployment]] for how
+the spec stays current.
 
 ## Images
 

@@ -6,8 +6,9 @@ site styled with Tailwind CSS, built to `dist/` and published by a GitHub
 Actions workflow.
 
 It contains no application code. Nothing here talks to a ReportMate API, reads
-fleet data, or holds credentials — with one exception: the interactive API
-reference page renders an OpenAPI document that is checked into `public/`.
+fleet data, or holds credentials. The one API-derived file is
+`public/openapi.json`, which the interactive API reference renders and a daily
+workflow regenerates from the reportmate-api source.
 
 ## What is in the repo
 
@@ -20,6 +21,7 @@ reference page renders an OpenAPI document that is checked into `public/`.
 | `public/` | Static assets: screenshots, icons, logo, `openapi.json` |
 | `tailwind.config.mjs` | Brand, accent, and chart color scales |
 | `.github/workflows/deploy.yml` | Build and publish on push to `main` |
+| `.github/workflows/openapi-sync.yml` | Daily regeneration of `public/openapi.json`, then a deploy when it changed |
 
 ## Pages in this wiki
 

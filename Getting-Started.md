@@ -14,7 +14,9 @@ Clone and install:
 
 ```
 git clone https://github.com/reportmate/reportmate-website.git
-cd reportmate-website
+```
+
+```
 npm install
 ```
 
@@ -48,6 +50,9 @@ pull request that touches metadata or links, build and preview:
 
 ```
 npm run build
+```
+
+```
 npm run preview
 ```
 

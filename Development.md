@@ -52,9 +52,11 @@ error surfaces only at runtime, in the browser console.
 
 ## Refreshing the API reference
 
-`/docs` renders `public/openapi.json`, a static committed copy of the API's
-OpenAPI 3.1 document. To update the reference, replace that file with a freshly
-exported spec and commit it. The page itself needs no change.
+`/docs` renders `public/openapi.json`. The `openapi-sync` workflow regenerates
+it from the reportmate-api source every day and deploys when it changed, so it
+needs no hand edits. To pick up an API change sooner, run the workflow on
+`main` from the Actions tab (`workflow_dispatch`). The page itself needs no
+change.
 
 Bumping the pinned Stoplight Elements version in `docs.astro` means updating the
 version in both the stylesheet and script URLs **and** recomputing both

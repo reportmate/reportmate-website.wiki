@@ -1,15 +1,16 @@
 # Deployment
 
-The site is published by a single GitHub Actions workflow,
-`.github/workflows/deploy.yml`, named "Deploy to Cloudflare Pages". There is no
-other deploy path in the repository.
+The site is published by one GitHub Actions workflow,
+`.github/workflows/deploy.yml`, named "Deploy to Cloudflare Pages". It is the
+only deploy path; the `openapi-sync` workflow (below) starts it after updating
+the API spec.
 
 ## Trigger
 
 | Event | Behaviour |
 |---|---|
 | `push` to `main` | Builds and deploys |
-| `workflow_dispatch` | Can be started manually, but the job is skipped unless the ref is `main` |
+| `workflow_dispatch` | Can be started manually, but the job is skipped unless the ref is `main`. `openapi-sync` dispatches it this way |
 
 The job carries `if: github.ref == 'refs/heads/main'`. That guard exists because
 GitHub offers no branch filter on `workflow_dispatch`: anyone with write access
@@ -46,6 +47,25 @@ So the built `dist/` directory is uploaded to a Cloudflare Pages project named
 `reportmate-website`, on the `main` branch — which for a Pages project is the
 production deployment.
 
+## Keeping the API spec current
+
+`.github/workflows/openapi-sync.yml` keeps `public/openapi.json`, which `/docs`
+renders, in step with the API.
+
+| Setting | Value |
+|---|---|
+| Trigger | Daily at 05:23 UTC, and `workflow_dispatch` |
+| Guard | The job runs only on `main` |
+| Permissions | `contents: write`, `actions: write` |
+
+It checks out reportmate-api without credentials, installs its requirements,
+runs `scripts/export_openapi.py`, checks that the output parses as JSON and
+copies it over `public/openapi.json`. When the file changed, it commits
+`Sync openapi.json with reportmate-api at <sha>` as `github-actions[bot]`,
+pushes to `main`, and runs `gh workflow run deploy.yml --ref main` — a push
+made with the workflow token does not trigger other workflows on its own. When
+nothing changed it exits without a commit.
+
 ## Secrets
 
 Two repository secrets are required. Neither is in the repo.
@@ -79,7 +99,13 @@ locally with an API token in your environment:
 
 ```
 npm ci
+```
+
+```
 npm run build
+```
+
+```
 npx wrangler pages deploy dist --project-name=reportmate-website --branch=main
 ```
 
