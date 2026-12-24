@@ -4,9 +4,9 @@ The shortest path from a clone to the site running on your machine.
 
 ## Prerequisites
 
-Node.js 20 and npm. That is the version the deploy workflow pins, so it is the
-version to develop against. There is no other toolchain — no Python, no Docker,
-no database.
+Node.js 24 and npm. That is the version the deploy workflow pins (Astro requires
+at least 22.23.4), so it is the version to develop against. There is no other
+toolchain — no Python, no Docker, no database.
 
 ## Run it
 
@@ -14,6 +14,10 @@ Clone and install:
 
 ```
 git clone https://github.com/reportmate/reportmate-website.git
+```
+
+```
+cd reportmate-website
 ```
 
 ```

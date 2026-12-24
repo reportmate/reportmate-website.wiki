@@ -21,7 +21,7 @@ commit a build output.
 3. Reuse the container and section conventions in [[Styling]] so the page matches
    the rest of the site.
 4. If it should appear in the header, add an entry to the `leftNav` array in
-   `Layout.astro`, with an icon path in `navIcon`. If it should appear in the
+   `Layout.astro`. If it should appear in the
    footer, add a list item in the relevant footer column.
 
 ## Editing copy
@@ -65,8 +65,8 @@ silently, leaving an empty docs panel.
 
 ## Dependency and action updates
 
-Dependencies are few — Astro, the Tailwind integration, and Tailwind itself.
-Update them together and commit the resulting `package-lock.json`, since the
+Dependencies are few: Astro, Tailwind and Autoprefixer, plus an `overrides` entry
+pinning `svgo`'s CSS libraries. Update them together and commit the resulting `package-lock.json`, since the
 workflow runs `npm ci` and will fail if the lockfile is out of step with
 `package.json`.
 

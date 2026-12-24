@@ -11,7 +11,9 @@ runtime rendering, and no data fetching at request time.
 |---|---|---|
 | `site` | `https://reportmate.app` | Base for canonical URLs and the absolute Open Graph image URL built in `Layout.astro` |
 | `output` | `static` | Every route is prerendered to HTML at build time |
-| `integrations` | `tailwind()` | The `@astrojs/tailwind` integration, which wires Tailwind into the build with no separate PostCSS config |
+| `compressHTML` | `true` | Keeps the spaces between inline elements |
+
+Tailwind is wired in outside this file, through `postcss.config.mjs`.
 
 `tsconfig.json` extends `astro/tsconfigs/strict`. Component props are declared
 with a TypeScript `interface Props` in each component's frontmatter.
@@ -25,7 +27,10 @@ with a TypeScript `interface Props` in each component's frontmatter.
 | `src/components/` | Reusable pieces used by more than one page or section |
 | `src/components/dataviz/` | Three decorative SVG marks |
 | `src/data/` | `modules.js`, plain JavaScript shared by two pages |
+| `src/styles/` | `global.css`, the Tailwind directives, imported by `Layout.astro` |
 | `public/` | Copied verbatim to the site root |
+
+At the repository root, `postcss.config.mjs` runs Tailwind and Autoprefixer.
 
 ## The layout shell
 
@@ -113,6 +118,6 @@ static file — the docs page never contacts a live API.
 ## What this site does not do
 
 - No client-side framework. The only JavaScript shipped is the lightbox script,
-  the Mermaid loader, and the Stoplight bundle on `/docs`.
+  the Mermaid loader, and the theme script and Stoplight bundle on `/docs`.
 - No API calls, no authentication, no cookies, no analytics script in the repo.
 - No content collections, no Markdown, no CMS.

@@ -1,13 +1,13 @@
 # Styling
 
-The site is styled entirely with Tailwind utility classes written inline in the
-`.astro` files. There is no global stylesheet, no CSS modules, and no component
-library.
+Styling is Tailwind utility classes written inline in the `.astro` files; the only
+stylesheet is `src/styles/global.css`, which holds the Tailwind directives and is
+imported by `Layout.astro`. There are no CSS modules and no component library.
 
 ## Tailwind setup
 
-Tailwind is wired in by the `@astrojs/tailwind` integration in
-`astro.config.mjs`, so there is no separate PostCSS configuration to maintain.
+Tailwind runs as a PostCSS plugin, configured in `postcss.config.mjs` together with
+Autoprefixer.
 
 `tailwind.config.mjs` scans `./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}`.
 Anything outside `src/` is not scanned, so a class written into a file in
@@ -66,5 +66,6 @@ class strings stay literal enough for Tailwind's scanner to find.
 
 Icons are inline SVG paths, in the Heroicons outline style, rendered at
 `viewBox="0 0 24 24"` with `stroke-width` around `1.7` and `stroke="currentColor"`.
-Nav icon paths live in the `navIcon` object in `Layout.astro`; module icon paths
+Header icon paths live in the `navIcon` object in `Layout.astro`, where only
+`navIcon.api` is rendered; module icon paths
 live on each entry in `src/data/modules.js`. No icon package is installed.

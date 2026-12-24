@@ -18,8 +18,10 @@ workflow regenerates from the reportmate-api source.
 | `src/layouts/Layout.astro` | The shared shell: `<head>` metadata, nav bar, footer, screenshot lightbox |
 | `src/components/` | `FeatureBlock.astro`, `Mermaid.astro`, and three data-viz marks |
 | `src/data/modules.js` | The ten data-module descriptions shared by the homepage and features page |
+| `src/styles/global.css` | The Tailwind directives, imported by the layout |
 | `public/` | Static assets: screenshots, icons, logo, `openapi.json` |
 | `tailwind.config.mjs` | Brand, accent, and chart color scales |
+| `postcss.config.mjs` | Runs Tailwind and Autoprefixer |
 | `.github/workflows/deploy.yml` | Build and publish on push to `main` |
 | `.github/workflows/openapi-sync.yml` | Daily regeneration of `public/openapi.json`, then a deploy when it changed |
 
@@ -41,8 +43,8 @@ workflow regenerates from the reportmate-api source.
 |---|---|---|
 | [reportmate-api](https://github.com/reportmate/reportmate-api) | [wiki](https://github.com/reportmate/reportmate-api/wiki) | FastAPI ingest and query backend; source of `public/openapi.json` |
 | [reportmate-app-web](https://github.com/reportmate/reportmate-app-web) | [wiki](https://github.com/reportmate/reportmate-app-web/wiki) | Next.js dashboard |
-| [reportmate-app-swift](https://github.com/reportmate/reportmate-app-swift) | [wiki](https://github.com/reportmate/reportmate-app-swift/wiki) | ReportMate for Mac, the native macOS app |
-| [reportmate-app-csharp](https://github.com/reportmate/reportmate-app-csharp) | [wiki](https://github.com/reportmate/reportmate-app-csharp/wiki) | ReportMate for Windows, the native Windows app |
+| [reportmate-app-swift](https://github.com/reportmate/reportmate-app-swift) | [repo](https://github.com/reportmate/reportmate-app-swift) | ReportMate for Mac, the native macOS app |
+| [reportmate-app-csharp](https://github.com/reportmate/reportmate-app-csharp) | [repo](https://github.com/reportmate/reportmate-app-csharp) | ReportMate for Windows, the native Windows app |
 | [reportmate-cli](https://github.com/reportmate/reportmate-cli) | [wiki](https://github.com/reportmate/reportmate-cli/wiki) | `reportmateutil`, the admin command-line tool |
 | [reportmate-mcp](https://github.com/reportmate/reportmate-mcp) | [wiki](https://github.com/reportmate/reportmate-mcp/wiki) | MCP server exposing the fleet to AI agents |
 | [reportmate-client-mac](https://github.com/reportmate/reportmate-client-mac) | [wiki](https://github.com/reportmate/reportmate-client-mac/wiki) | macOS device agent |

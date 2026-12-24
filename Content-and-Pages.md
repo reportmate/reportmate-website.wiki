@@ -28,7 +28,7 @@ Astro's file-based router maps each file in `src/pages/` to a URL.
 |---|---|
 | Default meta description (used when a page passes no `description`) | The `description` default in the `Props` destructure |
 | Nav links | The `leftNav` array |
-| Nav link icons | The `navIcon` object of SVG path strings |
+| Header icon paths | The `navIcon` object of SVG path strings; only `navIcon.api` is rendered, on the API button |
 | Header buttons (API, GitHub, Try the Demo) | Markup inside `<nav>` |
 | Footer columns and links | Markup inside `<footer>` |
 | Footer copyright and license line | The last block inside `<footer>` — the year is computed, not hard-coded |
@@ -53,10 +53,8 @@ The module names, one-line summaries, and full field lists are defined once in
 
 To change how a module is described anywhere on the site, edit that module's
 entry in `src/data/modules.js`. To add a module, append an object with all five
-keys — both pages iterate the array. The homepage stat band's module count is a
-separate string literal, not derived from this array, so check it when the
-module list changes. It reads `11` while `modules.js` holds ten entries: the
-count includes profiles, which the site describes inside Management.
+keys — both pages iterate the array. The homepage stat band's module count is
+`modules.length`, so it updates with the array.
 
 ## Homepage copy
 
@@ -109,7 +107,7 @@ All in `src/pages/pricing.astro`, and almost entirely data-driven.
 
 | Constant | What it drives |
 |---|---|
-| `selfServeTiers` | The Open Source and Cloud Pro cards — `name`, `price`, `period`, `tagline`, `bestFor`, `description`, `features` list, `cta` label, `ctaLink`, and the `highlighted` / `badge` flags |
+| `selfServeTiers` | The Open Source and Cloud Pro cards — `name`, `price`, `period`, `tagline`, `bestFor`, `description`, `annualNote` (the annual price line), `features` list, `cta` label, `ctaLink`, and the `highlighted` / `badge` flags |
 | `includedEverywhere` | The line stating the whole platform ships in every tier |
 | `enterpriseServices` | The service blurbs inside the Cloud Enterprise slab |
 | `enterpriseFeatures` | The Cloud Enterprise bullet list |

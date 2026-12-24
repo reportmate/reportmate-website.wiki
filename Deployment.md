@@ -25,7 +25,7 @@ The workflow declares `permissions: contents: read`.
 The job runs on `ubuntu-latest` and does four things:
 
 1. `actions/checkout` — checkout, pinned to a commit SHA.
-2. `actions/setup-node` — Node.js 20 with npm caching, pinned to a commit SHA.
+2. `actions/setup-node` — Node.js 24 with npm caching, pinned to a commit SHA.
 3. `npm ci` then `npm run build` — a clean install against `package-lock.json`,
    then the static Astro build into `dist/`.
 4. `cloudflare/wrangler-action` — pinned to a commit SHA, running the Pages
@@ -84,12 +84,6 @@ forks should rely on `npm run build` locally.
 links and Open Graph image URLs are built from. The custom domain itself is
 attached to the Cloudflare Pages project in the Cloudflare dashboard, not in this
 repository — nothing here configures DNS.
-
-## Note on the README
-
-`README.md` says the site is "Hosted on AWS (S3 + CloudFront)" and that `dist/`
-should be deployed to S3. The workflow deploys to Cloudflare Pages. Treat the
-workflow as authoritative and the README line as stale.
 
 ## Deploying by hand
 
